@@ -1,21 +1,18 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>나의 18번</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Encore — 다시 부르는 노래</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:690px;background:#101019;color:#f7f5ff;font:16px/1.55 system-ui;padding:24px 16px 50px;word-break:keep-all}header{background:repeating-radial-gradient(circle at 95% 70%,transparent 0 7px,#ffffff17 8px 9px),linear-gradient(115deg,#332678,#ad4371);padding:23px;border-radius:19px;margin-bottom:18px}h1{margin:5px 0;font-size:34px;letter-spacing:-2px}small,p{font-size:14px;color:#c7c4db}header small{letter-spacing:3px;color:white}button,a,input,select{font:inherit;color:inherit;background:#282837;border:1px solid #414153;border-radius:11px;padding:10px 12px;text-decoration:none;cursor:pointer;min-height:44px}button,a{font-size:14px}input,select{width:100%;margin:4px 0 8px;min-width:0}nav,.row{display:flex;gap:6px;flex-wrap:wrap}nav{margin:6px 0 16px}button.on,button.go{color:#15141d;background:#c8fa99;font-weight:700}article,details.box{background:#1b1b29;border:1px solid #303042;padding:16px;border-radius:16px;margin:12px 0}h2{font-size:22px;margin:4px 0}b{color:#cbf3a8;font-size:13px}summary{padding:10px 0;cursor:pointer;color:#ded3ff}article details{margin-top:12px;border-top:1px solid #39394c}p{margin:7px 0 13px}label{font-size:14px}li{margin-bottom:10px;overflow-wrap:anywhere}ul{padding-left:18px}#msg{color:#ffba97}a{background:#323047}button:active{transform:scale(.96)}
+*{box-sizing:border-box}body{margin:auto;max-width:940px;padding:0 6% 64px;background:#13151d;color:#f9f4ea;font:16px/1.65 system-ui;word-break:keep-all}header{padding:56px 0 35px;position:relative;overflow:hidden;border-bottom:1px solid #484956}header:before{content:"";position:absolute;width:48%;aspect-ratio:1;right:-6%;top:10%;border-radius:50%;background:radial-gradient(circle,#13151d 2%,#ef8264 2% 22%,transparent 22%),repeating-radial-gradient(circle,#4e5363 0 1px,#212633 2px 5px);z-index:-1}h1{font:italic clamp(60px,13vw,120px)/1 Georgia;margin:12px 0 26px;letter-spacing:-.06em}p{max-width:62%;color:#d5d2cd;margin:8px 0}small,b{color:#ff997c;letter-spacing:.09em;font-size:12px}main{display:grid;grid-template-columns:1fr 1fr;gap:42px}section{margin-top:36px}h2{margin:4px 0 12px;font-size:23px}article{display:flex;align-items:center;gap:14px;border-top:1px solid #343642;padding:12px 0}span{color:#afafbd;font-size:14px}article span{margin-left:auto}a{color:inherit;text-decoration:none}a:hover,a:focus{color:#ff997c}aside{margin-top:44px}input{width:100%;padding:12px;background:#20242f;color:white;border:1px solid #55596b;font:inherit;border-radius:8px}summary{cursor:pointer;padding:16px 0;color:#d5d2cd}aside a{display:inline-block;margin:3px 6px 3px 0;padding:7px 12px;border:1px solid #464957;border-radius:20px;font-size:14px}aside article{display:block}h3{margin:4px 0 8px} @media(max-width:650px){main{display:block}header:before{top:24px;right:-14%}p{max-width:100%;font-size:15px}header{padding-top:32px}h1{margin-bottom:65px}}
 </style>
-<header><small>ENCORE　/　VOL. 03</small><h1>나의 18번</h1>오늘은 한 곡만 남겨도 충분해.</header>
-<input id=q type=search placeholder="곡명이나 가수로 검색" aria-label="노래 검색"><nav id=tabs></nav><select id=sort aria-label="정렬"><option value="">기본 순서</option><option value=star>즐겨찾기 먼저</option><option value=n>많이 부른 순</option><option value=p>자신 있는 순</option></select>
-<details class=box><summary>＋ 직접 곡 추가</summary><form id=add><input name=artist required placeholder=가수><input name=title required placeholder=곡명><button class=go>들어볼 곡에 추가</button></form></details>
-<p id=msg role=status></p><button id=pick class=go>오늘 뭐 부르지? ↗</button> <small id=stats></small>
-<details class=box><summary>첫 싱글 · 작업 노트</summary><p>첫 소절은 가까이, 마지막 후렴에서 한 번 크게. 떠오른 한 줄이나 녹음 파일 이름을 남겨요.</p><textarea id=idea rows=4 placeholder="제목 후보, 훅, 키, BPM" style="width:100%;background:#101019;color:white;padding:12px;font:inherit"></textarea><button id=keep>이 기기에 저장</button><p>이 노트는 곡 목록 백업에서 제외됩니다.</p></details><main id=list></main>
-<p>횟수는 직접 누른 만큼만 집계해요. 기록은 이 브라우저에만 남아요. 음원은 녹음하거나 올리지 않아요. 기기나 파일 위치를 바꾸기 전에 백업하세요.</p><button id=out>백업 저장</button> <button id=imp>백업 불러오기</button><input hidden id=file type=file accept=".json">
+<header><small>LEE3Q　/　SONGBOOK</small><h1>Encore</h1><strong>다시 부르는 노래</strong><p>조용히 슬픔을 쌓다가 한 번에 터뜨리는 노래를 좋아한다. 낮은 목소리에서 가느다란 가성으로 넘어가는 순간도.</p></header>
+<main><section><small>01　/　ON REPEAT</small><h2>많이 부른 곡</h2><div id="repeat"></div><span>남긴 녹음 기준 · 같은 파일의 반복은 한 번</span></section>
+<section><small>02　/　BEST TAKES</small><h2>잘 부르는 곡</h2><div id="best"></div><span>녹음에서 목소리와 표현이 잘 어울린 순서</span></section></main>
+<aside><small>03　/　COLLECTION</small><h2>좋아하는 음악</h2><div style="margin-bottom:16px;color:#c8c6ce">한로로와 MOT, 넬, 선우정아를 즐겨 듣는다. 팝에서는 Billie Eilish의 여린 음색과 Maroon 5의 리듬에 끌린다.</div><input type="search" id="q" placeholder="곡명 또는 가수 검색" aria-label="곡명 또는 가수 검색"><div id="songs"></div><span>곡을 누르면 YouTube 검색으로 연결됩니다.</span></aside>
 <script>
-const $=s=>document.getElementById(s),cats=['18번','들어볼 곡','좋아요','보류'],tabs=['18번','전체','들어볼 곡','좋아요','녹음 기록','보류']
-let seed=`쏜애플|아가미|01 · 감정|3분 30초부터 마지막 허밍까지. 첫 후렴에 힘을 아끼고 마지막에 풀어보기.
-Maroon 5|Sugar|02 · 팝 테크닉|1절 후렴과 마지막 후렴의 박자와 발음이 똑같이 또렷한지 들어보기.
-한로로|0+0|03 · 여성 원곡|편했던 키 그대로. 첫 소절과 마지막 후렴의 표정 차이 살리기.
-쏜애플|멸종|다음 도전곡|후렴 한 줄만 편한 키로 시도하기.
-선우정아|도망가자|여성 원곡 후보|말하듯 시작해 마지막까지 감정 쌓기.
-Charlie Puth|Attention|팝 후보|후렴을 말하듯 리듬에 맞춰보기.
+const catalog=`쏜애플|아가미
+Maroon 5|Sugar
+한로로|0+0
+쏜애플|멸종
+선우정아|도망가자
+Charlie Puth|Attention
 쏜애플|남극
 쏜애플|아지랑이
 MOT|날개
@@ -50,50 +47,18 @@ Jeff Buckley|Lover, You Should've Come Over
 카더가든|나무
 DEAN|instagram
 DEAN|D (Half Moon)
-Gotye|Somebody That I Used to Know`.split('\n').map((r,i)=>{let [a,t,g='',h='']=r.split('|');return {a,t,g,h,c:i<3?0:1,l:[]}})
-for(let r of seed)if(['Salty','yours','josee!','Square (2017)'].includes(r.t))r.c=2
-let data=seed.slice()
-function merge(d){return d.concat(seed.filter(x=>!d.some(y=>y.a===x.a&&y.t===x.t)))}
-let tab=0,key='lee3q-encore-v3'
-const valid=x=>Array.isArray(x)&&x.every(r=>r&&(r.star===undefined||typeof r.star==='boolean')&&[r.n??0,r.p??0].every(i=>Number.isSafeInteger(i)&&i>=0)&&(r.p??0)<=5&&[r.a,r.t,r.g,r.h].every(s=>typeof s==='string')&&Number.isInteger(r.c)&&cats[r.c]&&Array.isArray(r.l)&&r.l.every(v=>typeof v==='string'))
-try{let d=JSON.parse(localStorage.getItem(key));if(valid(d))data=merge(d)}catch{}
-function save(){try{localStorage.setItem(key,JSON.stringify(data));$('msg').textContent='저장했어요.'}catch{$('msg').textContent='이 환경은 저장이 제한돼요. 백업을 눌러주세요.'}render()}
-function el(p,n,s){let e=document.createElement(n);e.textContent=s;p.append(e);return e}
-function render(){
-let box=$('list'),q=$('q').value.toLowerCase().replaceAll(' ','');box.replaceChildren();$('tabs').replaceChildren()
-tabs.forEach((s,i)=>{let b=el($('tabs'),'button',s);b.className=i===tab?'on':'';b.onclick=()=>{tab=i;$('q').value='';render()}})
-$('stats').textContent=data.length+'곡 · 총 '+data.reduce((s,r)=>s+(r.n||0),0)+'회'
-let fieldKey=$('sort').value
-data.slice().sort((x,y)=>fieldKey?(y[fieldKey]||0)-(x[fieldKey]||0):0).forEach(r=>{
-let name=r.a+' '+r.t
-if(q?!name.toLowerCase().replaceAll(' ','').includes(q):![r.c===0,true,r.c===1,r.c===2,r.l.length,r.c===3][tab])return
-let a=el(box,'article','');el(a,'b',r.g||cats[r.c]);el(a,'h2',r.t);el(a,'small',r.a);if(r.h)el(a,'p',r.h)
-if(r.l.length)el(a,'p','최근 · '+r.l[0])
-let tools=el(a,'div','');tools.className='row';tools.style.margin='12px 0'
-let plus=el(tools,'button','＋ 불렀어 · '+(r.n||0)+'회');plus.className='go';plus.onclick=()=>{r.n=(r.n||0)+1;save()}
-if(r.n)el(tools,'button','− 1회').onclick=()=>{r.n--;save()}
-let fav=el(tools,'button',r.star?'♥ 즐겨찾기':'♡ 즐겨찾기');fav.onclick=()=>{r.star=!r.star;save()}
-let rate=el(tools,'select','');rate.setAttribute('aria-label','자신감')
-for(let j=0;j<=5;j++)el(rate,'option',j?'자신감 '+j+' / 5':'자신감 미정')
-rate.selectedIndex=r.p||0;rate.onchange=()=>{r.p=rate.selectedIndex;save()}
-let row=el(a,'div','');row.className='row'
-for(let [label,base,tail] of [['원곡 듣기','https://www.youtube.com/results?search_query=',' official audio'],['TJ 번호','https://www.google.com/search?q=',' TJ 노래방 번호'],['금영 번호','https://www.google.com/search?q=',' 금영 노래방 번호']]){let link=el(row,'a',label+' ↗');link.href=base+encodeURIComponent(name+tail);link.target='_blank';link.rel='noopener noreferrer'}
-let d=el(a,'details','');el(d,'summary','녹음 메모 '+r.l.length+' · 목록 변경')
-let sel=el(d,'select','');sel.setAttribute('aria-label','목록');cats.forEach(c=>el(sel,'option',c));sel.selectedIndex=r.c;sel.onchange=()=>{r.c=sel.selectedIndex;save()}
-let f=el(d,'form','');function field(label,ph){let e=el(el(f,'label',label),'input','');e.placeholder=ph;return e}
-let k=field('키','원키, -2 등'),n=field('한 줄 메모','예전보다 끝이 편함 · 녹음 파일명');n.required=true;el(f,'button','기록 남기기').className='go'
-f.onsubmit=e=>{e.preventDefault();r.l.unshift([new Date().toLocaleDateString('ko-KR'),k.value,n.value].filter(Boolean).join(' / '));save()}
-let ul=el(d,'ul','');r.l.forEach((v,i)=>{let li=el(ul,'li',v+' ');el(li,'button','삭제').onclick=()=>{if(confirm('이 기록을 지울까요?')){r.l.splice(i,1);save()}}})
-})
-if(!box.children.length)el(box,'p','해당하는 곡이 없어요. 곡을 추가하거나 다른 목록을 선택하세요.')
-}
-$('sort').onchange=render;$('q').oninput=render
-try{$('idea').value=localStorage.getItem('encore-idea')||''}catch{}
-$('keep').onclick=()=>{try{localStorage.setItem('encore-idea',$('idea').value);$('msg').textContent='작업 노트를 저장했어요.'}catch{$('msg').textContent='저장 실패. 노트를 복사해두세요.'}}
-$('pick').onclick=()=>{let pool=data.filter(r=>r.c!==3&&(r.star||r.c===0||r.c===2));if(!pool.length)pool=data.filter(r=>r.c!==3);if(!pool.length)return;let r=pool[Math.floor(Math.random()*pool.length)];$('q').value=r.a+' '+r.t;tab=1;render();$('list').scrollIntoView()}
-$('add').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),a=f.get('artist').trim(),t=f.get('title').trim();if(!a||!t)return;if(!data.some(r=>r.a===a&&r.t===t))data.push({a,t,g:'',h:'',c:1,l:[]});$('q').value=t;tab=1;e.target.reset();e.target.parentElement.open=false;save()}
-$('out').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='encore.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-$('imp').onclick=()=>$('file').click()
-$('file').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!valid(d)||!d.length)throw Error();if(confirm('현재 목록과 기록을 백업으로 교체할까요?')){data=merge(d);tab=1;$('q').value='';save()}}catch{$('msg').textContent='백업 파일을 확인하세요.'}e.target.value=''}
-render()
+Gotye|Somebody That I Used to Know`.split('\n').map(x=>x.split('|'))
+const counts={'아가미':2,'0+0':1,'날개':1,'서울':1,'너였다면':1,'Salty':1,'yours':1,'josee!':1,'소녀':1,'EVERYTHING':1,'나무':1,'instagram':1,'Somebody That I Used to Know':1}
+const best=['아가미','Salty','0+0','yours','날개']
+const groups=[['쏜애플 · 고요에서 폭발로',['아가미','멸종','시퍼런 봄','서울','아지랑이','남극']],['다시 찾은 데이먼스 이어',['Salty','yours','josee!']],['가볍게 떠오르는 목소리',['0+0','Square (2017)','날개']],['부르는 재미',['Sugar','Somebody That I Used to Know']]]
+const $=id=>document.getElementById(id)
+function put(parent,tag,label){const x=document.createElement(tag);x.textContent=label;parent.append(x);return x}
+function song(p,t,full=false){const [a]=catalog.find(x=>x[1]===t);const l=put(p,'a',full?a+' · '+t:t);l.href='https://www.youtube.com/results?search_query='+encodeURIComponent(a+' '+t);l.target='_blank';l.rel='noopener';return a}
+function rank(id,list){list.forEach((t,i)=>{const p=put($(id),'article','');put(p,'b',String(id==='best'?i+1:1+list.filter(x=>counts[x]>counts[t]).length).padStart(2,'0'));const a=song(p,t);put(p,'span',id==='best'?a:counts[t]+'회')})}
+rank('repeat',Object.keys(counts).sort((a,b)=>counts[b]-counts[a]));rank('best',best)
+const rows=[...$('repeat').children];const more=put($('repeat'),'details','');put(more,'summary','공동 2위 나머지 곡 보기');rows.slice(5).forEach(x=>more.append(x))
+function show(){const p=$('songs');p.replaceChildren();const norm=x=>x.toLowerCase().replaceAll(' ','');let q=norm($('q').value);const used=groups.flatMap(g=>g[1]);for(const [name,ts] of [...groups,['더 들어볼 곡',catalog.map(x=>x[1]).filter(t=>!used.includes(t))]]){
+const found=ts.filter(t=>norm(catalog.find(x=>x[1]===t).join('')).includes(q));if(!found.length)continue;let extra=name==='더 들어볼 곡';let row=put(p,extra?'details':'article','');put(row,extra?'summary':'h3',name);if(q)row.open=true;found.forEach(t=>song(row,t,true))}
+if(!p.children.length)put(p,'p','일치하는 곡이 없어요.')}
+$('q').oninput=show;show()
 </script></html>
