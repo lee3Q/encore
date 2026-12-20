@@ -3,61 +3,35 @@
 *{box-sizing:border-box}body{margin:auto;max-width:940px;padding:0 6% 64px;background:#13151d;color:#f9f4ea;font:16px/1.65 system-ui;word-break:keep-all}header{padding:56px 0 35px;position:relative;overflow:hidden;border-bottom:1px solid #484956}header:before{content:"";position:absolute;width:48%;aspect-ratio:1;right:-6%;top:10%;border-radius:50%;background:radial-gradient(circle,#13151d 2%,#ef8264 2% 22%,transparent 22%),repeating-radial-gradient(circle,#4e5363 0 1px,#212633 2px 5px);z-index:-1}h1{font:italic clamp(60px,13vw,120px)/1 Georgia;margin:12px 0 26px;letter-spacing:-.06em}p{max-width:62%;color:#d5d2cd;margin:8px 0}small,b{color:#ff997c;letter-spacing:.09em;font-size:12px}main{display:grid;grid-template-columns:1fr 1fr;gap:42px}section{margin-top:36px}h2{margin:4px 0 12px;font-size:23px}article{display:flex;align-items:center;gap:14px;border-top:1px solid #343642;padding:12px 0}span{color:#afafbd;font-size:14px}article span{margin-left:auto}a{color:inherit;text-decoration:none}a:hover,a:focus{color:#ff997c}aside{margin-top:44px}input{width:100%;padding:12px;background:#20242f;color:white;border:1px solid #55596b;font:inherit;border-radius:8px}summary{cursor:pointer;padding:16px 0;color:#d5d2cd}aside a{display:inline-block;margin:3px 6px 3px 0;padding:7px 12px;border:1px solid #464957;border-radius:20px;font-size:14px}aside article{display:block}h3{margin:4px 0 8px} @media(max-width:650px){main{display:block}header:before{top:24px;right:-14%}p{max-width:100%;font-size:15px}header{padding-top:32px}h1{margin-bottom:65px}}
 </style>
 <header><small>LEE3Q　/　SONGBOOK</small><h1>Encore</h1><strong>다시 부르는 노래</strong><p>조용히 슬픔을 쌓다가 한 번에 터뜨리는 노래를 좋아한다. 낮은 목소리에서 가느다란 가성으로 넘어가는 순간도.</p></header>
-<main><section><small>01　/　ON REPEAT</small><h2>많이 부른 곡</h2><input id="repeatSearch" type="search" aria-label="많이 부른 곡 검색" placeholder="곡명 또는 가수 검색"><div id="repeat" aria-live="polite"></div><span>확인된 녹음 기준 · 한 녹음에서 반복한 부분은 한 번</span></section>
-<section><small>02　/　SIGNATURE SONGS</small><h2>자신 있는 곡</h2><input id="bestSearch" type="search" aria-label="자신 있는 곡 검색" placeholder="곡명 또는 가수 검색"><div id="best" aria-live="polite"></div><span>내가 자신 있게 꺼내 부르는 다섯 곡</span></section></main>
+<div id="status" role="status"></div><main><section><small>01　/　ON REPEAT</small><h2>많이 부른 곡</h2><input id="repeatSearch" type="search" aria-label="많이 부른 곡 검색" placeholder="곡명 또는 가수 검색"><div id="repeat" aria-live="polite"></div><span>확인된 녹음 기준 · 한 녹음에서 반복한 부분은 한 번</span></section>
+<section><small>02　/　SIGNATURE SONGS</small><h2>자신 있는 곡</h2><input id="bestSearch" type="search" aria-label="자신 있는 곡 검색" placeholder="곡명 또는 가수 검색"><div id="best" aria-live="polite"></div><span>내가 자신 있게 꺼내 부르는 곡</span></section></main>
 <aside><small>03　/　COLLECTION</small><h2>좋아하는 음악</h2><div style="margin-bottom:16px;color:#c8c6ce">한로로와 MOT, 넬, 선우정아를 즐겨 듣는다. 팝에서는 Billie Eilish의 여린 음색과 Maroon 5의 리듬에 끌린다.</div><input type="search" id="q" placeholder="곡명 또는 가수 검색" aria-label="곡명 또는 가수 검색"><div id="songs"></div><span>곡을 누르면 YouTube 검색으로 연결됩니다.</span></aside>
 <script>
-const catalog=`정준일|안아줘
-혁오|TOMBOY
-YB|너를 보내고
-윤도현|사랑했나봐
-쏜애플|아가미
-Maroon 5|Sugar
-한로로|0+0
-쏜애플|멸종
-선우정아|도망가자
-Charlie Puth|Attention
-쏜애플|남극
-쏜애플|아지랑이
-MOT|날개
-MOT|차가운 피
-넬|백색왜성
-넬|자해
-Radiohead|Nude
-쏜애플|시퍼런 봄
-쏜애플|서울
-한로로|입춘
-한로로|사랑하게 될 거야
-Billie Eilish|Happier Than Ever
-Radiohead|Creep
-넬|기억을 걷는 시간
-정승환|너였다면
-스트레이|달
-Maroon 5|Sunday Morning
-Charlie Puth|How Long
-Charlie Puth|Dangerously
-Charlie Puth|We Don't Talk Anymore
-Billie Eilish|ocean eyes
-The Weeknd|Die For You
-Muse|Madness
-Jeff Buckley|Lover, You Should've Come Over
-데이먼스 이어|Salty
-데이먼스 이어|yours
-데이먼스 이어|josee!
-데이먼스 이어|nite
-백예린|Square (2017)
-오혁|소녀
-검정치마|EVERYTHING
-카더가든|나무
-DEAN|instagram
-DEAN|D (Half Moon)
-Gotye|Somebody That I Used to Know`.split('\n').map(x=>x.split('|'))
-const counts={'아가미':2,'0+0':1,'날개':1,'서울':1,'너였다면':1,'Salty':1,'yours':1,'josee!':1,'소녀':1,'EVERYTHING':1,'나무':1,'instagram':1,'Somebody That I Used to Know':1,'사랑했나봐':1,'너를 보내고':1,'TOMBOY':1,'안아줘':1}
-const best=['아가미','Salty','0+0','yours','날개']
-const groups=[['쏜애플 · 고요에서 폭발로',['아가미','멸종','시퍼런 봄','서울','아지랑이','남극']],['다시 찾은 데이먼스 이어',['Salty','yours','josee!']],['가볍게 떠오르는 목소리',['0+0','Square (2017)','날개']],['부르는 재미',['Sugar','Somebody That I Used to Know']]]
+function parse(text){
+ const seen=new Set(),ranks=new Set()
+ const rows=text.split(/\r?\n/).filter(l=>l.trim().startsWith('|')).slice(2).map(line=>{
+ const cells=line.trim().slice(1,-1).split('|').map(s=>s.trim())
+ const [a,t,n,p,g]=cells,key=JSON.stringify([a,t])
+ if(!line.trim().endsWith('|')||cells.length!==5||!a||!t||seen.has(key)||!/^\d+$/.test(n)||!Number.isSafeInteger(+n)||p&&(!/^[1-9]\d*$/.test(p)||ranks.has(+p)))throw Error('invalid row')
+ seen.add(key);if(p)ranks.add(+p)
+ return {a,t,n:+n,p:+p,g}
+ })
+ if(!rows.length)throw Error('no songs')
+ return rows
+}
 const $=id=>document.getElementById(id)
+function render(data){
+ const byKey=new Map(data.map(r=>[r.a+'|'+r.t,r]))
+ const counts=Object.create(null),best=[],sections=new Map()
+ for(const [key,r] of byKey){
+ if(r.n)counts[key]=r.n
+ if(r.p)best.push(key)
+ if(r.g){if(!sections.has(r.g))sections.set(r.g,[]);sections.get(r.g).push(key)}
+ }
+ best.sort((a,b)=>byKey.get(a).p-byKey.get(b).p)
+ const groups=[...sections]
 function put(parent,tag,label){const x=document.createElement(tag);x.textContent=label;parent.append(x);return x}
-function song(p,t,full=false){const [a]=catalog.find(x=>x[1]===t);const l=put(p,'a',full?a+' · '+t:t);l.href='https://www.youtube.com/results?search_query='+encodeURIComponent(a+' '+t);l.target='_blank';l.rel='noopener';return a}
+function song(p,t,full=false){const [a]=t.split('|');const l=put(p,'a',full?a+' · '+byKey.get(t).t:byKey.get(t).t);l.href='https://www.youtube.com/results?search_query='+encodeURIComponent(a+' '+byKey.get(t).t);l.target='_blank';l.rel='noopener';return a}
 function rank(id,list){
  const box=$(id),input=$(id+'Search'),clean=x=>x.toLowerCase().replace(/\s/g,'')
  function draw(){
@@ -65,11 +39,11 @@ function rank(id,list){
   const q=clean(input.value)
   let shown=0,more
   list.forEach((t,i)=>{
-   const artist=catalog.find(x=>x[1]===t)[0]
-   if(!clean(artist+t+(artist==='YB'?'윤도현':'')).includes(q))return
+   const artist=t.split('|')[0]
+   if(!clean(artist+byKey.get(t).t+(artist==='YB'?'윤도현':'')).includes(q))return
    if(!q&&shown===5){more=put(box,'details','');put(more,'summary','나머지 곡 보기')}
    const p=put(more||box,'article','')
-   put(p,'b',String(id==='best'?i+1:1+list.filter(x=>counts[x]>counts[t]).length).padStart(2,'0'))
+   put(p,'b',String(id==='best'?byKey.get(t).p:1+list.filter(x=>counts[x]>counts[t]).length).padStart(2,'0'))
    const a=song(p,t);put(p,'span',id==='best'?a:counts[t]+'회');shown++
   })
   if(!shown)put(box,'p','순위에 일치하는 곡이 없어요.')
@@ -77,8 +51,21 @@ function rank(id,list){
  input.oninput=draw;draw()
 }
 rank('repeat',Object.keys(counts).sort((a,b)=>counts[b]-counts[a]));rank('best',best)
-function show(){const p=$('songs');p.replaceChildren();const norm=x=>x.toLowerCase().replaceAll(' ','');let q=norm($('q').value);const used=groups.flatMap(g=>g[1]);for(const [name,ts] of [...groups,['더 들어볼 곡',catalog.map(x=>x[1]).filter(t=>!used.includes(t))]]){
-const found=ts.filter(t=>norm(catalog.find(x=>x[1]===t).join('')).includes(q));if(!found.length)continue;let extra=name==='더 들어볼 곡';let row=put(p,extra?'details':'article','');put(row,extra?'summary':'h3',name);if(q)row.open=true;found.forEach(t=>song(row,t,true))}
+function show(){const p=$('songs');p.replaceChildren();const norm=x=>x.toLowerCase().replaceAll(' ','');let q=norm($('q').value);const used=groups.flatMap(g=>g[1]);for(const [name,ts] of [...groups,['더 들어볼 곡',[...byKey.keys()].filter(t=>!used.includes(t))]]){
+const found=ts.filter(t=>norm(t.split('|').join('')).includes(q));if(!found.length)continue;let extra=name==='더 들어볼 곡';let row=put(p,extra?'details':'article','');put(row,extra?'summary':'h3',name);if(q)row.open=true;found.forEach(t=>song(row,t,true))}
 if(!p.children.length)put(p,'p','일치하는 곡이 없어요.')}
 $('q').oninput=show;show()
+}
+async function start(){
+ for(const url of ['https://raw.githubusercontent.com/lee3Q/encore/main/SONGS.md','./SONGS.md']){
+ try{const res=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(6000)})
+ if(!res.ok)continue
+ render(parse(await res.text()))
+ if(url.startsWith('.'))$('status').textContent='기본 목록 표시 중 · 최신 문서를 읽지 못했습니다.'
+ return
+ }catch{}
+ }
+ $('status').textContent='목록을 읽지 못했습니다. 잠시 후 새로고침해 주세요.'
+}
+start()
 </script></html>
