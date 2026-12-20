@@ -7,7 +7,8 @@
 <section><small>02　/　SIGNATURE SONGS</small><h2>자신 있는 곡</h2><input id="bestSearch" type="search" aria-label="자신 있는 곡 검색" placeholder="곡명 또는 가수 검색"><div id="best" aria-live="polite"></div><span>내가 자신 있게 꺼내 부르는 다섯 곡</span></section></main>
 <aside><small>03　/　COLLECTION</small><h2>좋아하는 음악</h2><div style="margin-bottom:16px;color:#c8c6ce">한로로와 MOT, 넬, 선우정아를 즐겨 듣는다. 팝에서는 Billie Eilish의 여린 음색과 Maroon 5의 리듬에 끌린다.</div><input type="search" id="q" placeholder="곡명 또는 가수 검색" aria-label="곡명 또는 가수 검색"><div id="songs"></div><span>곡을 누르면 YouTube 검색으로 연결됩니다.</span></aside>
 <script>
-const catalog=`YB|너를 보내고
+const catalog=`혁오|TOMBOY
+YB|너를 보내고
 윤도현|사랑했나봐
 쏜애플|아가미
 Maroon 5|Sugar
@@ -50,7 +51,7 @@ Jeff Buckley|Lover, You Should've Come Over
 DEAN|instagram
 DEAN|D (Half Moon)
 Gotye|Somebody That I Used to Know`.split('\n').map(x=>x.split('|'))
-const counts={'아가미':2,'0+0':1,'날개':1,'서울':1,'너였다면':1,'Salty':1,'yours':1,'josee!':1,'소녀':1,'EVERYTHING':1,'나무':1,'instagram':1,'Somebody That I Used to Know':1,'사랑했나봐':1,'너를 보내고':1}
+const counts={'아가미':2,'0+0':1,'날개':1,'서울':1,'너였다면':1,'Salty':1,'yours':1,'josee!':1,'소녀':1,'EVERYTHING':1,'나무':1,'instagram':1,'Somebody That I Used to Know':1,'사랑했나봐':1,'너를 보내고':1,'TOMBOY':1}
 const best=['아가미','Salty','0+0','yours','날개']
 const groups=[['쏜애플 · 고요에서 폭발로',['아가미','멸종','시퍼런 봄','서울','아지랑이','남극']],['다시 찾은 데이먼스 이어',['Salty','yours','josee!']],['가볍게 떠오르는 목소리',['0+0','Square (2017)','날개']],['부르는 재미',['Sugar','Somebody That I Used to Know']]]
 const $=id=>document.getElementById(id)
