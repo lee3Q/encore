@@ -49,3 +49,5 @@
 | DEAN | instagram | 1 |  |  |
 | DEAN | D (Half Moon) | 0 |  |  |
 | Gotye | Somebody That I Used to Know | 1 |  | 부르는 재미 |
+| 뱅크 | 가질 수 없는 너 | 1 | | |
+| 김경호 | 금지된 사랑 | 1 | | |
